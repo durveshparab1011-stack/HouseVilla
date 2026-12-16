@@ -240,7 +240,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setCommandPaletteOpen(true)}
                 aria-label="Open search"
-                className="sm:hidden p-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--accent-gold)]"
+                className="lg:hidden p-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--accent-gold)] shrink-0"
               >
                 <Search className="w-4 h-4" />
               </button>
@@ -248,7 +248,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setCommandPaletteOpen(true)}
-                className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-xs text-[var(--text-secondary)] hover:border-[var(--accent-gold)]/50 transition-colors whitespace-nowrap shrink-0"
+                className="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-xs text-[var(--text-secondary)] hover:border-[var(--accent-gold)]/50 transition-colors whitespace-nowrap shrink-0"
               >
                 <Search className="w-3.5 h-3.5 text-[var(--accent-gold)] shrink-0" />
                 <span className="hidden 2xl:inline">Search leads, properties, exceptions...</span>
