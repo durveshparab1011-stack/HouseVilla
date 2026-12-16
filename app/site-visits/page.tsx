@@ -166,8 +166,45 @@ export default function SiteVisitsPage() {
           ))}
         </div>
 
-        {/* Visits Table */}
-        <div tabIndex={0} role="region" aria-label="Site visits table" className="hv-card overflow-x-auto">
+        {/* Mobile Card View (< md) */}
+        <div className="md:hidden space-y-2.5">
+          {filteredVisits.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              onClick={() => setSelectedVisit(v)}
+              className="w-full text-left hv-card p-3.5 space-y-2 hover:border-[var(--accent-gold)]/45 transition-colors"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <span className="font-semibold text-xs text-[var(--text-primary)]">
+                  {v.id} · {leadName(v.leadId)}
+                </span>
+                <StatusBadge
+                  label={v.verification}
+                  tone={
+                    v.verification === "Unverified"
+                      ? "crit"
+                      : v.verification === "Not Applicable"
+                      ? "muted"
+                      : "ok"
+                  }
+                />
+              </div>
+              <p className="text-xs text-[var(--text-secondary)]">{propTitle(v.propertyId)}</p>
+              <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+                <span>Agent: {empName(v.agentId)}</span>
+                <span>
+                  {v.feedbackStatus === "Received" && v.rating !== null
+                    ? `★ ${v.rating}/5`
+                    : `Feedback: ${v.feedbackStatus}`}
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        {/* Desktop & Tablet Visits Table */}
+        <div tabIndex={0} role="region" aria-label="Site visits table" className="hidden md:block hv-card overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]">

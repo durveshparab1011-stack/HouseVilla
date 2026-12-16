@@ -121,7 +121,46 @@ export default function ListingsAndInventoryPage() {
 
         {/* Tab 1: Posting Register */}
         {tab === "register" && (
-          <div tabIndex={0} role="region" aria-label="Posting register table" className="hv-card overflow-x-auto">
+          <>
+            <div className="md:hidden space-y-2.5">
+              {scopedPostings.slice(0, 24).map((p) => (
+                <div key={p.id} className="hv-card p-3.5 space-y-2 text-xs">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="font-semibold text-[var(--text-primary)]">
+                      {propTitle(p.propertyId)}
+                    </span>
+                    <StatusBadge
+                      label={p.proofStatus}
+                      tone={
+                        p.proofStatus === "Verified"
+                          ? "ok"
+                          : p.proofStatus === "Proof Missing"
+                          ? "crit"
+                          : "warn"
+                      }
+                    />
+                  </div>
+                  <p className="text-[11px] text-[var(--text-secondary)]">
+                    {p.channel} · {empName(p.employeeId)} ({p.action})
+                  </p>
+                  <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                    <span>{formatISTDateTime(p.timestamp)}</span>
+                    <StatusBadge
+                      label={p.approvalStatus}
+                      tone={
+                        p.approvalStatus === "Approved"
+                          ? "ok"
+                          : p.approvalStatus === "Failed"
+                          ? "crit"
+                          : "warn"
+                      }
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div tabIndex={0} role="region" aria-label="Posting register table" className="hidden md:block hv-card overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]">
@@ -187,7 +226,8 @@ export default function ListingsAndInventoryPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
 
         {/* Tab 2: Compact Tower/Floor Unit Inventory Grid */}

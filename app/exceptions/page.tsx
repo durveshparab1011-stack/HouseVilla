@@ -294,12 +294,37 @@ export default function ExceptionsPage() {
           />
         </div>
 
-        {/* Exception Table */}
+        {/* Mobile Card View (< md) */}
+        <div className="md:hidden space-y-2.5">
+          {filtered.map((ex) => (
+            <button
+              key={ex.id}
+              type="button"
+              onClick={() => setSelectedId(ex.id)}
+              className="w-full text-left hv-card p-3.5 space-y-2 hover:border-[var(--accent-gold)]/45 transition-colors"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <span className="font-semibold text-xs text-[var(--text-primary)]">
+                  {ex.id} · {ex.typeLabel}
+                </span>
+                <StatusBadge label={ex.severity} tone={severityTone(ex.severity)} />
+              </div>
+              <p className="text-xs font-medium text-[var(--text-primary)]">{ex.recordLabel}</p>
+              <p className="text-[11px] text-[var(--text-secondary)] line-clamp-2">{ex.evidence}</p>
+              <div className="flex items-center justify-between gap-2 pt-1 text-[11px]">
+                <StatusBadge label={ex.status} tone={statusTone(ex.status)} />
+                <span className="text-[var(--text-muted)]">Owner: {empName(ex.ownerId)}</span>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        {/* Desktop & Tablet Exception Table */}
         <div
           tabIndex={0}
           role="region"
           aria-label="Exception queue table"
-          className="hv-card overflow-x-auto"
+          className="hidden md:block hv-card overflow-x-auto"
         >
           <table className="w-full text-left border-collapse text-xs">
             <thead>

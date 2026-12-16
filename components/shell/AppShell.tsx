@@ -44,6 +44,14 @@ const NAV_ITEMS = [
   { href: "/reports", label: "Reports & Health", icon: FileBarChart2 },
 ];
 
+const MOBILE_BOTTOM_NAV = [
+  { href: "/", label: "Control", icon: LayoutDashboard },
+  { href: "/exceptions", label: "Alerts", icon: AlertTriangle },
+  { href: "/telecallers", label: "Calls", icon: PhoneCall },
+  { href: "/site-visits", label: "Visits", icon: MapPin },
+  { href: "/listings", label: "Flats", icon: Building2 },
+];
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -231,6 +239,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setCommandPaletteOpen(true)}
+                aria-label="Open search"
+                className="sm:hidden p-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--accent-gold)]"
+              >
+                <Search className="w-4 h-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setCommandPaletteOpen(true)}
                 className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-xs text-[var(--text-secondary)] hover:border-[var(--accent-gold)]/50 transition-colors whitespace-nowrap shrink-0"
               >
                 <Search className="w-3.5 h-3.5 text-[var(--accent-gold)] shrink-0" />
@@ -277,17 +294,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
 
               {/* View As Role Switcher */}
-              <div className="flex items-center gap-1 h-8 px-2 rounded-xl border border-[var(--accent-gold)]/40 bg-[var(--accent-gold-soft)]">
+              <div className="flex items-center gap-1 h-8 px-1.5 sm:px-2 rounded-xl border border-[var(--accent-gold)]/40 bg-[var(--accent-gold-soft)]">
                 <Shield className="w-3.5 h-3.5 text-[var(--accent-gold)] shrink-0" />
                 <select
                   aria-label="View as role"
                   value={roleView}
                   onChange={(e) => setRoleView(e.target.value as RoleView)}
-                  className="bg-transparent text-xs font-medium text-[var(--text-primary)] focus:outline-none max-w-[115px] sm:max-w-none"
+                  className="bg-transparent text-[11px] sm:text-xs font-medium text-[var(--text-primary)] focus:outline-none max-w-[82px] sm:max-w-none"
                 >
-                  <option value="owner">View as: Owner</option>
-                  <option value="branch_manager">View as: Branch Manager</option>
-                  <option value="telecaller">View as: Telecaller</option>
+                  <option value="owner">Owner</option>
+                  <option value="branch_manager">Manager</option>
+                  <option value="telecaller">Telecaller</option>
                 </select>
               </div>
 
@@ -332,6 +349,36 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
+        {/* Mobile & Small-Tablet Quick Filter Bar */}
+        <div className="md:hidden border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3 py-2 grid grid-cols-2 gap-2">
+          <select
+            aria-label="Mobile branch filter"
+            value={scope.forcedBranchId ?? branchId}
+            disabled={Boolean(scope.forcedBranchId)}
+            onChange={(e) => setBranchId(e.target.value)}
+            className="h-8 px-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs text-[var(--text-primary)] disabled:opacity-60"
+          >
+            <option value="ALL">All Branches (3)</option>
+            {branches.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.name}
+              </option>
+            ))}
+          </select>
+
+          <select
+            aria-label="Mobile date filter"
+            value={dateFilter}
+            onChange={(e) => setDateFilter(e.target.value as DateFilterKey)}
+            className="h-8 px-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs text-[var(--text-primary)]"
+          >
+            <option value="today">Today (IST)</option>
+            <option value="yesterday">Yesterday</option>
+            <option value="this_week">This Week</option>
+            <option value="this_month">This Month</option>
+          </select>
+        </div>
+
         {/* Role Scope Banner when not Owner */}
         {roleView !== "owner" && (
           <div className="bg-[var(--accent-gold-soft)] border-b border-[var(--accent-gold)]/30 px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
@@ -351,17 +398,43 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         )}
 
         {/* Main Workspace */}
-        <main className="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 sm:py-6">
+        <main className="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 sm:py-6 pb-24 lg:pb-6">
           {navLoading ? <PageSkeleton /> : children}
         </main>
 
         {/* Subtle Footer */}
-        <footer className="border-t border-[var(--border-hairline)] px-4 sm:px-6 py-3 text-[11px] text-[var(--text-muted)] flex flex-wrap items-center justify-between gap-2">
+        <footer className="border-t border-[var(--border-hairline)] px-4 sm:px-6 py-3 pb-20 lg:pb-3 text-[11px] text-[var(--text-muted)] flex flex-wrap items-center justify-between gap-2">
           <span>{BRAND_TOKENS.legalName} · Homevilla CRM v2.5.4</span>
           <span className="px-2 py-0.5 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)]">
             {BRAND_TOKENS.prototypeBadge}
           </span>
         </footer>
+
+        {/* Mobile & Tablet Thumb-Friendly Bottom Nav */}
+        <nav
+          aria-label="Mobile quick navigation"
+          className="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-topbar border-t border-[var(--border-hairline)] px-2 py-1.5 flex items-center justify-around"
+        >
+          {MOBILE_BOTTOM_NAV.map((item) => {
+            const Icon = item.icon;
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[10px] font-medium transition-colors",
+                  active
+                    ? "text-[var(--accent-gold)] bg-[var(--accent-gold-soft)]"
+                    : "text-[var(--text-secondary)]"
+                )}
+              >
+                <Icon className="w-4 h-4" />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
       </div>
     </div>
   );

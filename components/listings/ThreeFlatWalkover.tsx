@@ -834,7 +834,7 @@ export function ThreeFlatWalkover({
 
   return (
     <div className="space-y-3">
-      <div className="relative rounded-2xl overflow-hidden border border-[#D4AF37]/35 bg-[#070D19] h-[350px] sm:h-[410px]">
+      <div className="relative rounded-2xl overflow-hidden border border-[#D4AF37]/35 bg-[#070D19] h-[280px] sm:h-[360px] md:h-[410px]">
         {webglError ? (
           <div className="h-full flex items-center justify-center p-6 text-center text-xs text-[#94A3B8]">
             {webglError}
@@ -906,7 +906,7 @@ export function ThreeFlatWalkover({
         </div>
 
         {/* Bottom-Right On-Screen Walk D-Pad */}
-        <div className="absolute bottom-3 right-3 flex items-center gap-1 bg-[#070D19]/80 backdrop-blur-md p-1.5 rounded-xl border border-white/15">
+        <div className="absolute bottom-3 right-3 flex items-center gap-1 bg-[#070D19]/80 backdrop-blur-md p-1.5 rounded-xl border border-white/15 touch-none select-none">
           <button
             type="button"
             aria-label="Turn left"
