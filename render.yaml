@@ -3,10 +3,8 @@ services:
     name: homevilla-control-room
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm run start
     envVars:
       - key: TZ
         value: Asia/Kolkata
-      - key: NODE_ENV
-        value: production
