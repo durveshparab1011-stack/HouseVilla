@@ -4,19 +4,19 @@ import React from "react";
 import { BRAND_TOKENS } from "@/styles/brand-tokens";
 import { cn } from "@/lib/formatters";
 
-interface HomevillaLogoProps {
-  collapsed?: boolean;
-  compact?: boolean;
-  className?: string;
-}
-
 export function HomevillaLogo({
   collapsed = false,
   compact = false,
+  hideSubtitle = false,
   className,
-}: HomevillaLogoProps) {
+}: {
+  collapsed?: boolean;
+  compact?: boolean;
+  hideSubtitle?: boolean;
+  className?: string;
+}) {
   return (
-    <div className={cn("flex items-center gap-2.5 min-w-0 shrink-0", className)}>
+    <div className={cn("flex items-center gap-2 min-w-0 overflow-hidden", className)}>
       {/* Refined gold H house/roof monogram on deep navy */}
       <svg
         viewBox="0 0 48 48"
@@ -64,9 +64,9 @@ export function HomevillaLogo({
         <div className="flex flex-col min-w-0">
           <span
             className={cn(
-              "font-display font-semibold uppercase whitespace-nowrap leading-none bg-clip-text text-transparent",
+              "font-display font-semibold uppercase whitespace-nowrap leading-none bg-clip-text text-transparent truncate",
               compact
-                ? "text-[12.5px] tracking-[0.08em]"
+                ? "text-[12px] tracking-[0.07em]"
                 : "text-[15px] tracking-[0.11em]"
             )}
             style={{
@@ -76,9 +76,11 @@ export function HomevillaLogo({
           >
             {BRAND_TOKENS.companyName}
           </span>
-          <span className="text-[10.5px] font-medium tracking-[0.08em] text-[var(--text-secondary)] whitespace-nowrap mt-1">
-            {BRAND_TOKENS.subtitle}
-          </span>
+          {!hideSubtitle && (
+            <span className="text-[10.5px] font-medium tracking-[0.08em] text-[var(--text-secondary)] whitespace-nowrap mt-1">
+              {BRAND_TOKENS.subtitle}
+            </span>
+          )}
         </div>
       )}
     </div>

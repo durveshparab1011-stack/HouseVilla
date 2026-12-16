@@ -232,8 +232,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               >
                 <Menu className="w-4 h-4" />
               </button>
-              <div className="lg:hidden min-w-0">
-                <HomevillaLogo compact />
+              <div className="lg:hidden min-w-0 flex-1 overflow-hidden">
+                <HomevillaLogo compact hideSubtitle />
               </div>
 
               <button
@@ -293,18 +293,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </select>
               </div>
 
-              {/* View As Role Switcher */}
-              <div className="flex items-center gap-1 h-8 px-1.5 sm:px-2 rounded-xl border border-[var(--accent-gold)]/40 bg-[var(--accent-gold-soft)]">
+              {/* View As Role Switcher (hidden on < md, placed in Mobile Utility Strip below) */}
+              <div className="hidden md:flex items-center gap-1 h-8 px-2 rounded-xl border border-[var(--accent-gold)]/40 bg-[var(--accent-gold-soft)]">
                 <Shield className="w-3.5 h-3.5 text-[var(--accent-gold)] shrink-0" />
                 <select
                   aria-label="View as role"
                   value={roleView}
                   onChange={(e) => setRoleView(e.target.value as RoleView)}
-                  className="bg-transparent text-[11px] sm:text-xs font-medium text-[var(--text-primary)] focus:outline-none max-w-[82px] sm:max-w-none"
+                  className="bg-transparent text-xs font-medium text-[var(--text-primary)] focus:outline-none"
                 >
-                  <option value="owner">Owner</option>
-                  <option value="branch_manager">Manager</option>
-                  <option value="telecaller">Telecaller</option>
+                  <option value="owner">View as: Owner</option>
+                  <option value="branch_manager">View as: Branch Manager</option>
+                  <option value="telecaller">View as: Telecaller</option>
                 </select>
               </div>
 
@@ -349,16 +349,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        {/* Mobile & Small-Tablet Quick Filter Bar */}
-        <div className="md:hidden border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3 py-2 grid grid-cols-2 gap-2">
+        {/* Mobile & Small-Tablet Quick Filter Bar (Branch + Date + Role) */}
+        <div className="md:hidden border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 grid grid-cols-3 gap-1.5">
           <select
             aria-label="Mobile branch filter"
             value={scope.forcedBranchId ?? branchId}
             disabled={Boolean(scope.forcedBranchId)}
             onChange={(e) => setBranchId(e.target.value)}
-            className="h-8 px-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs text-[var(--text-primary)] disabled:opacity-60"
+            className="h-8 px-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[11px] text-[var(--text-primary)] disabled:opacity-60 truncate"
           >
-            <option value="ALL">All Branches (3)</option>
+            <option value="ALL">All Branches</option>
             {branches.map((b) => (
               <option key={b.id} value={b.id}>
                 {b.name}
@@ -370,12 +370,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             aria-label="Mobile date filter"
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value as DateFilterKey)}
-            className="h-8 px-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-xs text-[var(--text-primary)]"
+            className="h-8 px-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[11px] text-[var(--text-primary)] truncate"
           >
             <option value="today">Today (IST)</option>
             <option value="yesterday">Yesterday</option>
             <option value="this_week">This Week</option>
             <option value="this_month">This Month</option>
+          </select>
+
+          <select
+            aria-label="Mobile view as role"
+            value={roleView}
+            onChange={(e) => setRoleView(e.target.value as RoleView)}
+            className="h-8 px-2 rounded-xl border border-[var(--accent-gold)]/40 bg-[var(--accent-gold-soft)] text-[11px] font-medium text-[var(--text-primary)] truncate"
+          >
+            <option value="owner">Role: Owner</option>
+            <option value="branch_manager">Role: Manager</option>
+            <option value="telecaller">Role: Telecaller</option>
           </select>
         </div>
 
@@ -413,7 +424,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Mobile & Tablet Thumb-Friendly Bottom Nav */}
         <nav
           aria-label="Mobile quick navigation"
-          className="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-topbar border-t border-[var(--border-hairline)] px-2 py-1.5 flex items-center justify-around"
+          className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[var(--bg-surface)]/95 backdrop-blur-lg border-t border-[var(--border-hairline)] px-2 py-1.5 flex items-center justify-around shadow-[0_-8px_24px_rgba(0,0,0,0.35)]"
         >
           {MOBILE_BOTTOM_NAV.map((item) => {
             const Icon = item.icon;
