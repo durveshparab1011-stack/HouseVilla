@@ -66,7 +66,7 @@ export function HomevillaLogo({
             className={cn(
               "font-display font-semibold uppercase whitespace-nowrap leading-none bg-clip-text text-transparent truncate",
               compact
-                ? "text-[12px] tracking-[0.07em]"
+                ? "text-[11px] sm:text-[13px] tracking-[0.03em] sm:tracking-[0.07em]"
                 : "text-[15px] tracking-[0.11em]"
             )}
             style={{
